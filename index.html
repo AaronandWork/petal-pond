@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102f35"><meta name="description" content="一池可以拨动的水，一句由花瓣写成的爱你。写给陈默鑫的实时像素作品。">
+<title>落花成信 · 爱你，陈默鑫</title>
+<link rel="icon" href="assets/bloom.png">
+<link rel="stylesheet" href="pond.css"><script src="water.js" defer></script><script src="petals.js" defer></script><script src="current.js" defer></script><script src="koi.js" defer></script><script src="sound.js" defer></script><script src="pond.js" defer></script>
+</head>
+<body>
+<main id="pond" aria-label="落花成信，交互像素水池">
+  <h1 class="sr">爱你，陈默鑫</h1>
+  <canvas id="water" aria-hidden="true"></canvas>
+  <canvas id="surface" tabindex="0" aria-label="花池。用手指或鼠标拨开花瓣。选花瓣笔可以作画。键盘方向键移动，按空格拨水或落花。"></canvas>
+  <header class="top-rail">
+    <div class="utilities"><button id="sound" type="button" aria-label="开启水声" aria-pressed="false" title="开启水声"><span class="ui-icon ico-sound"></span></button>
+    <button id="save" type="button" aria-label="保存此刻的花池为图片" title="保存此刻的花池"><span class="ui-icon ico-save"></span><span class="save-label">留影</span></button></div>
+  </header>
+  <div class="bottom-rail">
+    <p id="hint">划过水面，拨开花瓣</p>
+    <div class="tools" role="group" aria-label="花池互动">
+      <button class="mode selected" id="stir" aria-pressed="true"><span class="ui-icon ico-stir"></span>拂水</button>
+      <button class="mode" id="write" aria-pressed="false"><span class="ui-icon ico-pen"></span>花瓣笔</button>
+      <span class="rule"></span>
+      <button id="scatter" class="transform" aria-pressed="false"><img src="assets/bloom.png" alt=""><span>散花</span></button>
+    </div>
+    <div class="ink-tools" hidden><div class="colors" role="group" aria-label="花瓣颜色"><button class="pigment" data-color="0" aria-label="绯樱色" aria-pressed="true" style="--color:#f194a8"></button><button class="pigment" data-color="1" aria-label="月白色" aria-pressed="false" style="--color:#fff0d9"></button><button class="pigment" data-color="2" aria-label="杏金色" aria-pressed="false" style="--color:#f0bf72"></button></div><button id="undo" disabled>撤回一笔</button></div>
+  </div>
+  <p id="notice" role="status" aria-live="polite"></p>
+</main>
+<noscript>请启用 JavaScript，进入可以拨动和书写的花池。</noscript>
+</body></html>
